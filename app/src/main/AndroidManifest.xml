@@ -19,14 +19,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Full-Screen Motivation Pop-Up -->
         <activity
             android:name=".MotivationActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:excludeFromRecents="true" />
 
-        <!-- Local DNS VPN Service -->
         <service
             android:name=".DnsFilterVpnService"
             android:permission="android.permission.BIND_VPN_SERVICE"
@@ -37,7 +35,6 @@
             </intent-filter>
         </service>
 
-        <!-- Screen Keyword Detector for Motivation Pop-Up -->
         <service
             android:name=".KeywordMonitorService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
@@ -50,7 +47,6 @@
                 android:resource="@xml/accessibility_config" />
         </service>
 
-        <!-- Device Owner Lock Receiver -->
         <receiver
             android:name=".MyDeviceAdminReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
