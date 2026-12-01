@@ -97,19 +97,16 @@ class DnsFilterVpnService : VpnService() {
         }
     }
 
-    private fun buildUdpIpResponse(req: ByteArray, dnsResp: ByteArray, dnsLen: Int): ByteArray {
+       private fun buildUdpIpResponse(req: ByteArray, dnsResp: ByteArray, dnsLen: Int): ByteArray {
         val totalLen = 28 + dnsLen
         val out = ByteArray(totalLen)
-        // IPv4 Header
         out[0] = 0x45
         out[2] = (totalLen shr 8).toByte()
         out[3] = (totalLen and 0xFF).toByte()
-        out[8] = 64 // TTL
-        out[9] = 17 // UDP
-        // Swap Source & Dest IPs
+        out[8] = 64
+        out[9] = 17
         System.arraycopy(req, 16, out, 12, 4)
         System.arraycopy(req, 12, out, 16, 4)
-        // IP Header Checksum
         var sum = 0
         for (i in 0 until 20 step 2) {
             sum += ((out[i].toInt() and 0xFF) shl 8) or (out[i + 1].toInt() and 0xFF)
@@ -118,7 +115,6 @@ class DnsFilterVpnService : VpnService() {
         val checksum = sum.inv() and 0xFFFF
         out[10] = (checksum shr 8).toByte()
         out[11] = (checksum and 0xFF).toByte()
-        // Swap UDP Ports
         out[20] = req[22]; out[21] = req[23]
         out[22] = req[20]; out[23] = req[21]
         val udpLen = 8 + dnsLen
@@ -128,9 +124,3 @@ class DnsFilterVpnService : VpnService() {
         return out
     }
 
-    override fun onDestroy() {
-        isRunning = false
-        vpnInterface?.close()
-        super.onDestroy()
-    }
-}
